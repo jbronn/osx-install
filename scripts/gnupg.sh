@@ -49,6 +49,42 @@ if [ -x /usr/local/bin/gpgv ] && gpgv --version | head -n1 | awk '{ print $3 }' 
 fi
 tar xjf $TARFILE
 
+# Add FreePG (https://freepg.org) patches:
+#  https://gitlab.com/freepg/gnupg/-/tree/main/master-freepg
+FREEPG_PATCHES=(
+    0002-gpg-accept-subkeys-with-a-good-revocation-but-no-sel.patch
+    0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
+    0004-tests-add-test-cases-for-import-without-uid.patch
+    0005-gpg-drop-import-clean-from-default-keyserver-import-.patch
+    0008-avoid-systemd-deprecation-warning.patch
+    0009-Add-systemd-support-for-keyboxd.patch
+    0010-Ship-sample-systemd-unit-files.patch
+    0011-el-gamal-default-to-3072-bits.patch
+    0012-gpg-default-digest-algorithm-SHA512.patch
+    0013-gpg-Prefer-SHA-512-and-SHA-384-in-personal-digest.patch
+    0018-Avoid-simple-memory-dumps-via-ptrace.patch
+    0019-Disallow-compressed-signatures-and-certificates.patch
+    0020-ssh-agent-emulation-under-systemd-inject-SSH_AUTH_SO.patch
+    0022-gpg-emit-RSA-pubkey-algorithm-when-in-compatibility-.patch
+    0023-gpg-Reintroduce-openpgp-as-distinct-from-rfc4880.patch
+    0024-gpg-Emit-LibrePGP-material-only-in-compliance-gnupg.patch
+    0025-gpg-gpgconf-list-report-actual-compliance-mode.patch
+    0026-gpg-Default-to-compliance-openpgp.patch
+    0027-gpg-Fix-newlines-in-Cleartext-Signature-Framework-CS.patch
+    0028-Revert-Remove-the-default-keyserver.patch
+    0029-Add-keyboxd-systemd-support.patch
+    0033-Support-large-RSA-keygen-in-non-batch-mode.patch
+    0034-gpg-Verify-Text-mode-Signatures-over-binary-Literal-.patch
+    0037-fix-up-version-reporting.patch
+    0040-Add-missing-test-files-to-EXTRA_DIST.patch
+    0041-skip-trust-packets-during-import-restore.patch
+    0042-compat-ignore-truncated-line.patch
+    0043-fail-on-unprintable-armor-headers.patch
+)
+for patch in ${FREEPG_PATCHES[@]}; do
+    patch -d ${VERNAME} -p1 < ${patch}
+done
+
 # Configure.
 cd $VERNAME
 ./configure \
@@ -56,6 +92,7 @@ cd $VERNAME
     --disable-dependency-tracking \
     --disable-silent-rules \
     --enable-all-tests \
+    --enable-large-secmem \
     --with-pinentry-pgm=/usr/local/bin/pinentry
 
 # Compile and stage.
