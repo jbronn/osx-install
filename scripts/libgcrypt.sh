@@ -4,9 +4,9 @@ set -euxo pipefail
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=libgcrypt
 IDENTIFIER="org.gnupg.pkg.${NAME}"
-VERSION=1.12.3
+VERSION=1.12.4
 VERNAME=$NAME-$VERSION
-CHKSUM=98d1b0b3202d2b03fa754a35aa3cbbfcf526a3260d8d2ee213748001b1043006
+CHKSUM=d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e
 TARFILE=$VERNAME.tar.bz2
 URL=https://gnupg.org/ftp/gcrypt/libgcrypt/$TARFILE
 
