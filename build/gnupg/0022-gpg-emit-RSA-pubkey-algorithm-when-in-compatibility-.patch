@@ -152,9 +152,9 @@ index 73961bd24..0b3f1a39c 100644
 --- a/g10/gpg.c
 +++ b/g10/gpg.c
 @@ -2295,6 +2295,7 @@ set_compliance_option (enum cmd_and_opt_values option)
-       opt.s2k_digest_algo = 0;
        opt.s2k_cipher_algo = DEFAULT_CIPHER_ALGO;
        opt.flags.allow_old_cipher_algos = 0;
+       opt.flags.allow_9980 = 0;
 +      opt.def_new_key_algo = NULL;
        break;
  

@@ -68,22 +68,20 @@ diff --git a/g10/mainproc.c b/g10/mainproc.c
 index 7f63e3b16..ef4a61a39 100644
 --- a/g10/mainproc.c
 +++ b/g10/mainproc.c
-@@ -994,9 +994,12 @@ proc_plaintext( CTX c, PACKET *pkt )
-           if (n->pkt->pkt.onepass_sig->digest_algo)
+@@ -994,8 +994,11 @@ proc_plaintext( CTX c, PACKET *pkt )
+           if (ops->digest_algo)
              {
                if (!opt.skip_verify)
--                gcry_md_enable (c->mfx.md,
--                                n->pkt->pkt.onepass_sig->digest_algo);
+-                gcry_md_enable (c->mfx.md, ops->digest_algo);
 -
 +                {
-+                  gcry_md_enable (c->mfx.md,
-+                                  n->pkt->pkt.onepass_sig->digest_algo);
-+                  if (n->pkt->pkt.onepass_sig->sig_class == 0x01)
++                  gcry_md_enable (c->mfx.md, ops->digest_algo);
++                  if (ops->sig_class == 0x01)
 +                    c->mfx.textmode = 1;
 +                }
                any = 1;
-             }
-         }
+
+               /* Double-Urgs: To properly support that salt thingy we
 @@ -1015,7 +1018,10 @@ proc_plaintext( CTX c, PACKET *pkt )
            clearsig = (*data == 0x01);
            for (data++, datalen--; datalen; datalen--, data++)

@@ -107,7 +107,7 @@ index cea1f7ebc5daec3863ae963c1ab25500f86796fe..dca66ff427ea6778e536782ec6bda835
 +++ b/g10/parse-packet.c
 @@ -738,6 +738,20 @@ parse (parse_packet_ctx_t ctx, PACKET *pkt, int onlykeypkts, off_t * retpos,
              case PKT_ENCRYPTED_MDC:
-             case PKT_ENCRYPTED_AEAD:
+             case PKT_ENCRYPTED_OCB:
              case PKT_COMPRESSED:
 +              if (ctx->sigs_only)
 +                {

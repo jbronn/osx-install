@@ -51,7 +51,7 @@ index 9b27b595b..35120de61 100644
 +++ b/g10/encrypt.c
 @@ -401,6 +401,11 @@ use_aead (pk_list_t pk_list, int algo)
          }
-       return AEAD_ALGO_OCB;
+       return opt.compliance == CO_FIPS? AEAD_ALGO_GCM : AEAD_ALGO_OCB;
      }
 +  if (opt.compliance != CO_GNUPG)
 +    {
@@ -103,8 +103,8 @@ index fb78df701..8ad87cc5a 100644
              keyversion = 4;
            else
 @@ -4279,6 +4287,11 @@ parse_key_parameter_part (ctrl_t ctrl,
-   /* Ed448, X448 and the PQC algos must only be used as v5 keys.  */
-   if (is_448 || is_pqc)
+     ;
+   else if (is_448 || is_pqc)
      {
 +      if (opt.compliance != CO_GNUPG)
 +        {
