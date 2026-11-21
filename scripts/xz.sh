@@ -1,14 +1,14 @@
-#!/bin/bash
-set -ex
+#!/usr/bin/env bash
+set -euxo pipefail
 
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=xz
 IDENTIFIER="org.tukaani.pkg.xz"
-VERSION=5.8.3
+VERSION=5.8.4
 VERNAME=$NAME-$VERSION
-CHKSUM=3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0
+CHKSUM=0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
 TARFILE=$VERNAME.tar.gz
-URL=https://tukaani.org/xz/$TARFILE
+URL=https://downloads.sourceforge.net/project/lzmautils/${TARFILE}
 
 # Preparations.
 BUILD=$INSTALL/build/$NAME
