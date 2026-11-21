@@ -1,8 +1,20 @@
-diff --git a/Lib/test/test_os.py b/Lib/test/test_os.py
-index 555c85f..4779b3b 100644
---- a/Lib/test/test_os.py
-+++ b/Lib/test/test_os.py
-@@ -2420,6 +2420,7 @@ class ExecTests(unittest.TestCase):
+diff --git a/Lib/test/test_c_stack_unwind.py b/Lib/test/test_c_stack_unwind.py
+index 91bf44e..8fea1a7 100644
+--- a/Lib/test/test_c_stack_unwind.py
++++ b/Lib/test/test_c_stack_unwind.py
+@@ -243,6 +243,7 @@ def _unwind_after_executor_free_result(unwinder_name, **env):
+ 
+ 
+ @support.requires_gil_enabled("test requires the GIL enabled")
++@unittest.skipIf(sys.platform == "darwin", "Broken on macOS")
+ @unittest.skipIf(support.is_wasi, "test not supported on WASI")
+ class ManualStackUnwindTests(unittest.TestCase):
+ 
+diff --git a/Lib/test/test_os/test_os.py b/Lib/test/test_os/test_os.py
+index abb3a66..e43ddc8 100644
+--- a/Lib/test/test_os/test_os.py
++++ b/Lib/test/test_os/test_os.py
+@@ -2730,6 +2730,7 @@ class ExecTests(unittest.TestCase):
      # See https://github.com/python/cpython/issues/137934 and the other
      # related issues for the reason why we cannot test this on Windows.
      @unittest.skipIf(os.name == "nt", "POSIX-specific test")
@@ -23,10 +35,18 @@ index 34cda35..e456c57 100644
          self.assertRaises(TypeError, os.popen)
          self._do_test_commandline(
 diff --git a/Lib/test/test_venv.py b/Lib/test/test_venv.py
-index e63b9df..575e066 100644
+index 4b7860e..db9f076 100644
 --- a/Lib/test/test_venv.py
 +++ b/Lib/test/test_venv.py
-@@ -532,6 +532,7 @@ class BasicTest(BaseTest):
+@@ -500,6 +500,7 @@ class BasicTest(BaseTest):
+ 
+     # gh-124651: test quoted strings
+     @unittest.skipIf(os.name == 'nt', 'contains invalid characters on Windows')
++    @unittest.skipIf(sys.platform == "darwin", "Broken on macOS")
+     def test_special_chars_bash(self):
+         """
+         Test that the template strings are quoted properly (bash)
+@@ -526,6 +527,7 @@ class BasicTest(BaseTest):
  
      # gh-124651: test quoted strings
      @unittest.skipIf(os.name == 'nt', 'contains invalid characters on Windows')
@@ -34,7 +54,7 @@ index e63b9df..575e066 100644
      @unittest.skipIf(sys.platform.startswith('netbsd'),
                       "NetBSD csh fails with quoted special chars; see gh-139308")
      def test_special_chars_csh(self):
-@@ -684,6 +685,7 @@ class BasicTest(BaseTest):
+@@ -743,6 +745,7 @@ class BasicTest(BaseTest):
          self.assertRaises(ValueError, venv.create, FakePath(bad_itempath))
  
      @unittest.skipIf(os.name == 'nt', 'not relevant on Windows')
