@@ -1,12 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euxo pipefail
 
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=openssl
 IDENTIFIER="org.openssl.pkg.${NAME}"
-VERSION=3.6.4
+VERSION=3.6.5
 VERNAME=$NAME-$VERSION
-CHKSUM=9bffaa1ad1e07b354c21bd3324ec02fa15579f45a7d0494b3e74bc449b7333ef
+CHKSUM=a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
 TARFILE=$VERNAME.tar.gz
 URL=https://www.openssl.org/source/$TARFILE
 
