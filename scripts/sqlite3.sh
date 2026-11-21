@@ -4,15 +4,15 @@ set -ex
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=sqlite3
 IDENTIFIER="org.sqlite.pkg.sqlite3"
-VERSION=3.53.4
-VERNUM=3530400
+VERSION=3.54.1
+VERNUM=3540100
 VERNAME=sqlite-src-$VERNUM
-CHKSUM=0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c
+CHKSUM=926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e
 SRCZIPFILE=$VERNAME.zip
-SRCCHKSUM=d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b
+SRCCHKSUM=387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b
 TARFILE=sqlite-autoconf-$VERNUM.tar.gz
-URL=https://sqlite.org/2025/$TARFILE
-SRCURL=https://sqlite.org/2025/$SRCZIPFILE
+URL=https://sqlite.org/2026/$TARFILE
+SRCURL=https://sqlite.org/2026/$SRCZIPFILE
 
 # Preparations.
 BUILD=$INSTALL/build/$NAME
