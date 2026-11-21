@@ -1,13 +1,13 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euxo pipefail
 
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=gnutls
 IDENTIFIER="org.gnu.pkg.${NAME}"
-VERSION=3.8.13
+VERSION=3.8.14
 VERMAJ=$(echo "${VERSION}" | awk -F. '{ print $1 "." $2 }')
 VERNAME=${NAME}-${VERSION}
-CHKSUM=ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e
+CHKSUM=7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a
 TARFILE=${VERNAME}.tar
 URL=https://www.gnupg.org/ftp/gcrypt/gnutls/v${VERMAJ}/${TARFILE}
 
@@ -24,6 +24,8 @@ test -r /usr/local/lib/libnettle.dylib || \
     (echo "nettle package is required" && exit 1)
 test -r /usr/local/lib/libgettextlib.dylib || \
     (echo "gettext package is required" && exit 1)
+test -r /usr/local/lib/libtasn1.dylib || \
+    (echo "libtasn1 package is required" && exit 1)
 
 # Download.
 mkdir -p $BUILD
