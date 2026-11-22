@@ -4,9 +4,9 @@ set -euxo pipefail
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
 NAME=postgresql
 IDENTIFIER="org.postgresql.pkg.postgresql"
-VERSION=17.6
+VERSION=19.0
 VERNAME=$NAME-$VERSION
-CHKSUM=e0630a3600aea27511715563259ec2111cd5f4353a4b040e0be827f94cd7a8b0
+CHKSUM=a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d
 TARFILE=$VERNAME.tar.bz2
 URL=https://ftp.postgresql.org/pub/source/v$VERSION/$VERNAME.tar.bz2
 
@@ -54,7 +54,6 @@ export MACOSX_DEPLOYMENT_TARGET=$(sw_vers | grep ^ProductVersion | awk '{ print 
     --with-pam \
     --with-perl \
     --with-python \
-    --with-tcl \
     --with-uuid=e2fs
 
 # Compile and stage.
@@ -63,7 +62,7 @@ make
 # "macOS's “System Integrity Protection” (SIP) feature breaks make check, because it prevents passing the needed
 #  setting of `DYLD_LIBRARY_PATH` down to the executables being tested. You can work around that by doing
 #  `make install` before `make check`. Most PostgreSQL developers just turn off SIP, though."
-# make check
+make check
 rm -fr $STAGING
 make install-world-bin DESTDIR=$STAGING
 
