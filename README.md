@@ -1,4 +1,4 @@
-# OS X Installers
+# macOS Installers
 
 This is a collection of some build scripts that will download what *I* need, and create OS X `pkg` files, so I don't have to manually compile everything when I change machines.  As I do most of my work in VMs, I don't need a lot -- basically libraries to support Python, PostgreSQL and GnuPG.
 
