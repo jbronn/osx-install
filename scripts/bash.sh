@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euxo pipefail
 
 INSTALL="$( cd "$( dirname "${BASH_SOURCE[0]}" )"/.. && pwd )"
@@ -12,7 +12,7 @@ URL=https://ftp.gnu.org/gnu/bash/$TARFILE
 
 COMPACTVERSION=$(echo $VERSION | tr -d .)
 PATCHURL=https://ftp.gnu.org/gnu/bash/$VERNAME-patches
-PATCHVERSION=15
+PATCHVERSION=20
 
 # Preparations.
 BUILD=$INSTALL/build/$NAME
